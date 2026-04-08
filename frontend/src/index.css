@@ -1,0 +1,94 @@
+:root {
+  --bg: #06080f;
+  --bg-card: #0a0f1a;
+  --surface: #0c1120;
+  --border: #12192a;
+  --text: #c8d6e5;
+  --text-bright: #e0eaf4;
+  --text-body: #8aaabb;
+  --text-muted: #3d5a80;
+  --accent: #00ffc8;
+  --accent2: #0088ff;
+  --red: #ff4757;
+  --teal: #00ffc8;
+  --blue: #0088ff;
+  --salmon: #FFA07A;
+  --mint: #98D8C8;
+  --gold: #ffd700;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text-body);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Scanline overlay */
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes barGrow {
+  from { width: 0; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 255, 200, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 200, 0.5), 0 0 40px rgba(0, 255, 200, 0.15); }
+}
+@keyframes scrollTicker {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+@keyframes statusPulse {
+  0%, 100% { background: var(--accent); box-shadow: 0 0 4px var(--accent); }
+  50% { background: rgba(0, 255, 200, 0.4); box-shadow: 0 0 8px var(--accent); }
+}

@@ -1,0 +1,1295 @@
+/* ══════════════════════════════════════════════════════════════
+   HELIX — CRT Dark Theme Dashboard
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── App layout ── */
+.app-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.65rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.app-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(0, 255, 200, 0.3), 0 0 60px rgba(0, 255, 200, 0.1);
+}
+
+.app-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+/* ── Search bar ── */
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.5rem 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 255, 200, 0.15);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-button {
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent), #00cc9e);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  transition: box-shadow 0.2s, transform 0.1s;
+}
+
+.search-button:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgba(0, 255, 200, 0.3);
+  transform: translateY(-1px);
+}
+
+.search-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Main: three-column layout ── */
+.app-main {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  overflow: hidden;
+}
+
+/* ── Center panel layout ── */
+.center-panel-wrapper {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.center-view-toggle {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 2px solid var(--border);
+}
+
+.center-view-toggle button {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  background: var(--bg-card);
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.center-view-toggle button:hover {
+  background: rgba(0, 255, 200, 0.05);
+  color: var(--text);
+}
+
+.center-view-toggle button.active {
+  background: rgba(0, 255, 200, 0.1);
+  color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.center-view-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Graph canvas (updated to fill center-view-content) ── */
+.graph-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Protein 3D viewer ── */
+.protein-viewer-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.protein-3d-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.graph-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-align: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.graph-placeholder-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0.15;
+  text-shadow: 0 0 40px rgba(0, 255, 200, 0.2);
+}
+
+.graph-placeholder-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.graph-placeholder-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  opacity: 0.35;
+}
+
+/* ── Protein viewer overlays ── */
+.protein-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background: rgba(6, 8, 15, 0.8);
+  z-index: 5;
+}
+
+.protein-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.protein-searching-anim {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent2);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+.protein-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background: rgba(6, 8, 15, 0.85);
+  z-index: 5;
+}
+
+.protein-error-icon {
+  font-size: 1.5rem;
+  color: #ff4757;
+}
+
+.protein-info-overlay {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.protein-badge-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.protein-pdb-badge,
+.protein-gene-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.protein-pdb-badge {
+  background: rgba(0, 255, 200, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(0, 255, 200, 0.25);
+}
+
+.protein-gene-badge {
+  background: rgba(0, 136, 255, 0.12);
+  color: var(--accent2);
+  border: 1px solid rgba(0, 136, 255, 0.25);
+}
+
+.protein-ligand-row,
+.protein-drug-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.protein-ligand-label,
+.protein-drug-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.protein-ligand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(0, 255, 200, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.protein-drug-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 165, 0, 0.1);
+  color: #ffa500;
+  border: 1px solid rgba(255, 165, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.protein-drug-tag .fda-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+/* ── Protein viewer controls ── */
+.protein-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+  background: rgba(10, 15, 26, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.protein-ctrl-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.protein-ctrl-btn:hover {
+  color: var(--text);
+  background: rgba(0, 255, 200, 0.06);
+  border-color: rgba(0, 255, 200, 0.15);
+}
+
+.protein-ctrl-btn.active {
+  color: var(--accent);
+  background: rgba(0, 255, 200, 0.1);
+  border-color: rgba(0, 255, 200, 0.3);
+}
+
+/* ── Convergence panel (left) ── */
+.convergence-panel {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.panel-title {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-empty {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-family: var(--font-mono);
+}
+
+/* ── Candidate cards ── */
+.candidate-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.candidate-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  animation: slideIn 0.3s ease-out both;
+  cursor: default;
+}
+
+.candidate-card:hover {
+  border-color: rgba(0, 255, 200, 0.25);
+  box-shadow: 0 0 16px rgba(0, 255, 200, 0.06);
+  background: #0d1422;
+}
+
+.candidate-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+  background: rgba(0, 255, 200, 0.04);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.candidate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.candidate-gene {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-bright);
+}
+
+.candidate-id {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
+.candidate-status {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.candidate-confidence {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.confidence-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.6s ease;
+  animation: barGrow 0.6s ease-out;
+}
+
+.candidate-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.candidate-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.candidate-types {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+/* ── Drug items ── */
+.drug-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.drug-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.2rem 0;
+}
+
+.drug-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.drug-badge {
+  background: rgba(0, 255, 200, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0, 255, 200, 0.2);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.drug-interaction {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+/* ── Interaction types section ── */
+.interaction-types {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.interaction-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.interaction-icon .icon {
+  font-size: 0.85rem;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* ── AI Analysis Panel (right) ── */
+.ai-analysis-panel {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ai-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ── Analysis tabs ── */
+.analysis-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+}
+
+.analysis-tab {
+  flex: 1;
+  padding: 0.5rem 0.5rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.analysis-tab:hover {
+  color: var(--text-body);
+}
+
+.analysis-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Analysis Overview tab ── */
+.analysis-overview {
+  animation: fadeUp 0.3s ease-out;
+}
+
+.analysis-drug-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.confidence-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.drug-header-info {
+  flex: 1;
+}
+
+.drug-header-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+}
+
+.drug-header-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ── Info cards ── */
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 0.65rem;
+  animation: fadeUp 0.3s ease-out both;
+}
+
+.info-card-title {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.info-label {
+  color: var(--text-muted);
+}
+
+.info-value {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.info-value.highlight {
+  color: var(--accent);
+}
+
+/* ── Score bars (docking) ── */
+.score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.score-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.score-bar-label {
+  width: 90px;
+  color: var(--text-muted);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.score-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+  animation: barGrow 0.8s ease-out;
+}
+
+.score-bar-value {
+  width: 36px;
+  text-align: right;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Binding tab ── */
+.analysis-binding {
+  animation: fadeUp 0.3s ease-out;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin-bottom: 0.85rem;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  transition: opacity 0.3s;
+}
+
+.residue-contacts {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.residue-contacts .residue-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Pathway tab ── */
+.analysis-pathway {
+  animation: fadeUp 0.3s ease-out;
+}
+
+.pathway-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.pathway-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.pathway-step {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.pathway-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--bg-card);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  margin-left: -5px;
+}
+
+.pathway-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.pathway-dot.intervention {
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+
+.pathway-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-body);
+}
+
+.pathway-label.active {
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+.pathway-label.intervention {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.pathway-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 71, 87, 0.15);
+  color: var(--red);
+  border: 1px solid rgba(255, 71, 87, 0.25);
+  margin-left: auto;
+}
+
+.outcome-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.outcome-title {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.outcome-text {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+/* ── Analyze button ── */
+.analyze-button {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, rgba(0, 136, 255, 0.2), rgba(0, 255, 200, 0.1));
+  color: var(--accent);
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 5px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.analyze-button:hover {
+  background: linear-gradient(135deg, rgba(0, 136, 255, 0.3), rgba(0, 255, 200, 0.2));
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+  transform: translateY(-1px);
+}
+
+.analyze-progress {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.analyze-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  border-radius: 2px;
+  animation: analyzeProgress 3s ease-in-out infinite;
+}
+
+@keyframes analyzeProgress {
+  0% { width: 0; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+.analyzing-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* ── Grade table ── */
+.grades-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem;
+}
+
+.grades-title {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.grades-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.grades-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.grade-protein {
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.grade-drug {
+  color: var(--text-muted);
+}
+
+.grade-badge {
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #000;
+}
+
+.grade-verdict {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Streaming agent blocks ── */
+.candidate-analysis {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem;
+  animation: fadeUp 0.3s ease-out both;
+}
+
+.candidate-analysis-title {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.agent-block {
+  margin-bottom: 0.6rem;
+}
+
+.agent-block-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--text-muted);
+}
+
+.agent-block-label {
+  color: var(--text);
+}
+
+.agent-block-text {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text-body);
+  margin: 0;
+}
+
+/* ── Footer / control panel ── */
+.app-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.control-panel {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control-btn {
+  padding: 0.3rem 0.85rem;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  transition: box-shadow 0.2s;
+}
+
+.control-play {
+  background: var(--accent);
+  color: #000;
+}
+
+.control-play:hover {
+  box-shadow: 0 0 12px rgba(0, 255, 200, 0.3);
+}
+
+.control-pause {
+  background: var(--text-muted);
+  color: #000;
+}
+
+.control-stop {
+  padding: 0.3rem 0.85rem;
+  background: var(--red);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: box-shadow 0.2s;
+}
+
+.control-stop:hover {
+  box-shadow: 0 0 12px rgba(255, 71, 87, 0.3);
+}
+
+.control-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Speed control ── */
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.speed-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.speed-slider {
+  width: 80px;
+  height: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.speed-value {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text);
+  min-width: 2rem;
+}
+
+/* ── Agent legend ── */
+.agent-legend {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.legend-item:hover {
+  border-color: var(--border);
+}
+
+.legend-item-hidden {
+  opacity: 0.2;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Error bar ── */
+.app-error {
+  background: rgba(255, 71, 87, 0.08);
+  border-bottom: 1px solid rgba(255, 71, 87, 0.3);
+  color: var(--red);
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  animation: fadeUp 0.3s ease-out;
+}
+
+/* ── Status bar (bottom) ── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 1.5rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  overflow: hidden;
+}
+
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-indicator.active {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.status-indicator.idle {
+  background: var(--text-muted);
+  animation: none;
+}
+
+.status-stats {
+  display: flex;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.status-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.status-stat .label {
+  color: var(--text-muted);
+}
+
+.status-stat .value {
+  color: var(--text-body);
+}
+
+.status-ticker {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+
+.status-ticker-text {
+  white-space: nowrap;
+  animation: scrollTicker 30s linear infinite;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
